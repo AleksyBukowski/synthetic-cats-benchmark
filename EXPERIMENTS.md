@@ -502,7 +502,103 @@ effect is still a result: say so and say why.
 
 ## Final comparison
 
-- **Runs chosen in Meetings 1–4:**
-- **Results:** (your table and plot of their `test-results.json`)
-- **Did the validation ranking hold on the test photos?**
-- **Recommendation:** use, revise, or reject synthetic data for this task.
+- **Full analysis:** [`meetings/meeting5.ipynb`](meetings/meeting5.ipynb); technical
+  report: [`REPORT.md`](REPORT.md). No new runs or tests were needed.
+- **Runs chosen in Meetings 1–4:** `m1-real`, `m1-oversample`, `m1-augment`
+  (Meeting 1); `m2-prompts-varied` (Meeting 2); `m3-strength-0.7`, `m3-ip-0.3`
+  (Meeting 3); `m4-background-one`, `m4-outpaint-1.25` (Meeting 4).
+- **Results** (test, 30 Egyptian Mau photos, one photo = 0.033; 5 seeds; every
+  value in [`evidence/final-table.csv`](evidence/final-table.csv)). Differences
+  are given as the mean, then the seed-by-seed range, then a 95 % interval from
+  resampling the 30 Egyptian Mau test photos (10,000 times, paired). The seeds
+  share the same 30 photos, so the seed range alone understates the uncertainty.
+
+  | Method | Mau recall: mean ± std (range) | Macro-F1 | Bengal → Mau (of 150) | vs oversampling | vs augmentation |
+  |---|---|---|---|---|---|
+  | imbalanced | 0.507 ± 0.083 (0.433–0.633) | 0.857 | 0 | | |
+  | oversampling | 0.700 ± 0.024 (0.667–0.733) | 0.880 | 1 | | −0.027 [−0.033, 0] (−0.093, +0.020) |
+  | augmentation | 0.727 ± 0.015 (0.700–0.733) | 0.884 | 7 | +0.027 [0, +0.033] (−0.020, +0.093) | |
+  | text-to-image (M2) | 0.727 ± 0.015 (0.700–0.733) | 0.887 | 0 | +0.027 [0, +0.067] (−0.027, +0.087) | +0.000 [−0.033, +0.033] (−0.073, +0.073) |
+  | img2img 0.7 (M3) | 0.740 ± 0.037 (0.700–0.767) | 0.885 | 3 | +0.040 [0, +0.067] (−0.027, +0.113) | +0.013 [−0.033, +0.033] (−0.040, +0.067) |
+  | IP-Adapter 0.3 (M3) | 0.747 ± 0.030 (0.700–0.767) | 0.889 | 0 | +0.047 [0, +0.100] (−0.027, +0.127) | +0.020 [−0.033, +0.067] (−0.053, +0.087) |
+  | inpainting (M4) | 0.747 ± 0.018 (0.733–0.767) | 0.889 | 7 | +0.047 [0, +0.067] (0.000, +0.100) | +0.020 [0, +0.033] (−0.013, +0.060) |
+  | outpainting 1.25 (M4) | 0.667 ± 0.047 (0.600–0.700) | 0.875 | 2 | −0.033 [−0.100, 0] (−0.087, +0.007) | −0.060 [−0.100, −0.033] (−0.140, +0.007) |
+
+  ![Test results of every method](evidence/final-test.png)
+  ![Differences from the baselines](evidence/final-differences.png)
+
+  No synthetic method beats augmentation on the test photos. The mean
+  differences are +0.000 to +0.020, less than one photo, and every interval
+  contains 0. Against oversampling the new-image methods are +0.027 to +0.047.
+  That is the same advantage augmentation has, and it is not confirmed either:
+  the intervals contain 0, inpainting only just. Outpainting is below both
+  baselines. Macro-F1 never drops (0.875–0.889 with added images, 0.857
+  without).
+- **Did the validation ranking hold on the test photos?** Partly (rank
+  correlation 0.67). The ends held: the imbalanced data is last, oversampling and
+  outpainting stay near the bottom, and augmentation keeps its rank. The runs not
+  selected from several candidates (the baselines) have practically the same
+  value on both splits (0.49 → 0.51, 0.67 → 0.70, 0.73 → 0.73). The runs chosen as
+  the best of several pools dropped: the Meeting 2 pool (best of 6) went from 0.79
+  to 0.73, and img2img 0.7 (best of 4) from 0.80 to 0.74. This is the selection
+  effect of picking the best of several runs on 20 validation photos (one photo =
+  0.05): the winner was partly lucky on those photos, and the test set removes
+  that luck. Inpainting, chosen from two nearly equal pools, rose slightly
+  (0.72 → 0.75).
+
+  ![From validation to test](evidence/final-val-vs-test.png)
+- **Cost** (RTX 5080, from the manifests; every value in
+  [`evidence/final-costs.csv`](evidence/final-costs.csv)):
+
+  | Method | Generation, pool of 110 | Safety-blocked | Visibly failed (my count, contact sheet of 24) |
+  |---|---|---|---|
+  | text-to-image (M2) | 116 s | 0 % | 7/24 (~29 %) |
+  | img2img 0.7 (M3) | 83 s | 0 % | 3/24 (~12 %) |
+  | IP-Adapter 0.3 (M3) | 117 s | 0 % | 3/24 (~12 %) |
+  | inpainting (M4) | 115 s | 2.7 % | 9/24 (~38 %) |
+  | outpainting 1.25 (M4) | 126 s | 3.6 % | 9/24 (~38 %) |
+
+  Training five seeds takes about a minute for every method. Oversampling and
+  augmentation need nothing else. Each synthetic method also needs a 3–6 GB
+  model download and 3.2–4.4 GB of GPU memory. Finding a usable setting took 5–8
+  pools per meeting: 19 pools and about 34 minutes of generation in total,
+  plus inspecting every contact sheet.
+- **Answers to the five questions:**
+  1. *Does any synthetic method beat oversampling and augmentation on test?* No,
+     not demonstrably. Against augmentation they are within one photo (intervals
+     about ±0.07 around 0). Against oversampling they gain what augmentation
+     gains, unconfirmed. Outpainting is worse. The one consistent difference is
+     that generated cats confuse fewer Bengals with Egyptian Mau (0–3 vs 7 of
+     150 on test, 4–5 vs 12 of 100 on validation).
+  2. *Which Meeting 2 setting mattered most?* Guidance. It changed the images
+     most (generic tabbies at 2, exaggerated features at 15), and it was the only
+     setting that changed the classifier's behaviour: guidance 2 made it call
+     many more Bengals Egyptian Mau, and guidance 15 gave the lowest recall.
+     Steps and prompt variety did not change the results. Even guidance stayed
+     within about one validation photo for Egyptian Mau recall itself.
+  3. *How close to the photos?* Not very close. Near copies (img2img 0.3) score
+     like augmentation and even copy the photographer's signature. Redrawn
+     images (img2img 0.7–0.9) and weak IP-Adapter references scored best on
+     validation, but on test they are only marginally above augmentation.
+  4. *New cats or new backgrounds?* New framing does not help. Between new
+     backgrounds and new cats the data cannot decide: validation favoured new
+     cats (0.79–0.80 vs 0.72), and on test inpainting is level with the best
+     new-cat run (0.747).
+  5. *Cost?* About 1.5–2 minutes per pool and 0–4 % blocked attempts, but 12–38 %
+     visibly failed images and a sweep of several pools to find a usable setting,
+     against no cost for the classical methods.
+- **Recommendation: reject synthetic data for this task as it stands, and use
+  augmentation.** It reaches the same Egyptian Mau recall (0.727 vs 0.727–0.747)
+  at no cost. The best synthetic runs gain +0.013 to +0.020 over it, with seed
+  ranges from −0.033 to +0.067 and photo intervals of about −0.05 to +0.09: the
+  test set cannot tell them apart. Synthetic data does no harm (macro-F1 did not
+  drop), and its lower cost to Bengal is consistent on both splits. It would be
+  worth revisiting only with an evaluation that can see a difference of one or
+  two photos (many more Egyptian Mau test photos). **Limitations:** 20 / 30
+  Egyptian Mau photos per split, five seeds on the same test photos, one
+  classifier and one generator family, and failure shares counted on 24 images
+  per pool.
+- **Reproducing:** `uv sync --locked`, `uv run synth-data`, then the command
+  blocks of Meetings 1–4 above in order. The committed runs, manifests and
+  contact sheets let the notebooks of Meetings 1–5 rebuild every table and plot
+  without a GPU.

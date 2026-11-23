@@ -1,0 +1,9 @@
+method,run,test Mau recall,std,seed range,test macro-F1,Bengal → Mau (of 150),vs oversampling,vs augmentation
+imbalanced (no added images),m1-real,0.507,0.083,0.433–0.633,0.857,0,,
+oversampling,m1-oversample,0.7,0.024,0.667–0.733,0.88,1,,"-0.027  seeds [-0.033, +0.000]  photos [-0.093, +0.020]"
+augmentation,m1-augment,0.727,0.015,0.700–0.733,0.884,7,"+0.027  seeds [+0.000, +0.033]  photos [-0.020, +0.093]",
+text-to-image (M2),m2-prompts-varied,0.727,0.015,0.700–0.733,0.887,0,"+0.027  seeds [+0.000, +0.067]  photos [-0.027, +0.087]","+0.000  seeds [-0.033, +0.033]  photos [-0.073, +0.073]"
+img2img 0.7 (M3),m3-strength-0.7,0.74,0.037,0.700–0.767,0.885,3,"+0.040  seeds [+0.000, +0.067]  photos [-0.027, +0.113]","+0.013  seeds [-0.033, +0.033]  photos [-0.040, +0.067]"
+IP-Adapter 0.3 (M3),m3-ip-0.3,0.747,0.03,0.700–0.767,0.889,0,"+0.047  seeds [+0.000, +0.100]  photos [-0.027, +0.127]","+0.020  seeds [-0.033, +0.067]  photos [-0.053, +0.087]"
+inpainting (M4),m4-background-one,0.747,0.018,0.733–0.767,0.889,7,"+0.047  seeds [+0.000, +0.067]  photos [+0.000, +0.100]","+0.020  seeds [+0.000, +0.033]  photos [-0.013, +0.060]"
+outpainting 1.25 (M4),m4-outpaint-1.25,0.667,0.047,0.600–0.700,0.875,2,"-0.033  seeds [-0.100, +0.000]  photos [-0.087, +0.007]","-0.060  seeds [-0.100, -0.033]  photos [-0.140, +0.007]"

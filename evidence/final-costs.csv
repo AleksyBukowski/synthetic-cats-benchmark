@@ -1,0 +1,6 @@
+method,"generation time, pool of 110 (s)",per image (s),peak GPU memory (GB),safety-blocked,visibly failed (contact sheet),main failures,model download,"training, 5 seeds (s)"
+text-to-image (M2),116,1.06,3.2,0/110 (0.0%),7/24 (~29%),"zebra-striped legs, cat fused with an object, cut-off head, Bengal-like bronze cats","SD 1.5, about 3 GB",56
+img2img 0.7 (M3),83,0.75,3.2,0/110 (0.0%),3/24 (~12%),spots turned into stripes or blotches,SD 1.5 (shared),57
+IP-Adapter 0.3 (M3),117,1.06,4.4,0/110 (0.0%),3/24 (~12%),"dalmatian-like blotches, a logo-like mark","SD 1.5 + IP-Adapter, about 3 GB more",54
+inpainting (M4),115,1.04,3.2,3/110 (2.7%),9/24 (~38%),"coat pattern spread into the background (6), extra cat body (3)","SD 1.5 inpainting, about 3 GB",63
+outpainting 1.25 (M4),126,1.15,3.2,4/110 (3.6%),9/24 (~38%),"photo inside a picture frame (8), safety-blocked (1)",SD 1.5 inpainting (shared),61
