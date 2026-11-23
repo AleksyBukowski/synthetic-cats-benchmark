@@ -377,12 +377,128 @@ effect is still a result: say so and say why.
 ## Meeting 4 — Editing training photos
 
 - **Question:** Does the classifier need new cats or new backgrounds?
-- **Background prompts and outpainting scales tried:**
+- **Full analysis:** [`meetings/meeting4.ipynb`](meetings/meeting4.ipynb).
+- **Background prompts and outpainting scales tried:** inpainting with one scene
+  (`m4-background-one`: *a photo of an Egyptian Mau cat with a spotted coat on a
+  sofa in a living room*) and with four scenes in turn (`m4-backgrounds`: the
+  same sofa scene, *…on green grass in a garden*, *…on a wooden kitchen floor*,
+  *…on a bed with a white blanket*). The prompts name no coat colour, because the
+  cat's own pixels decide it. Outpainting at scale 1.25, 1.5 and 2.0 with the base
+  prompt of Meetings 2 and 3. Inpainting starts from 14 photos (Egyptian_Mau_165
+  is skipped, its annotation marks no cat).
 - **Commands:**
-- **Contact sheets:**
-- **Results on validation:**
-- **What I see:**
-- **Best run of each mode, and its test result:**
+
+  ```bash
+  C="a photo of an Egyptian Mau cat with a spotted coat"
+  P="a photo of an Egyptian Mau cat, silver coat with random dark spots, green eyes, at home"
+  uv run synth-generate --name m4-background-one --mode inpaint --prompt "$C on a sofa in a living room"
+  uv run synth-generate --name m4-backgrounds --mode inpaint --prompt "$C on a sofa in a living room" \
+    --prompt "$C on green grass in a garden" --prompt "$C on a wooden kitchen floor" --prompt "$C on a bed with a white blanket"
+  for s in 1.25 1.5 2.0; do uv run synth-generate --name m4-outpaint-$s --mode outpaint --outpaint-scale $s --prompt "$P"; done
+  uv run synth-train --name m4-background-one --method synthetic --pool m4-background-one --tag mode=inpaint --tag scenes=1
+  uv run synth-train --name m4-backgrounds --method synthetic --pool m4-backgrounds --tag mode=inpaint --tag scenes=4
+  for s in 1.25 1.5 2.0; do uv run synth-train --name m4-outpaint-$s --method synthetic --pool m4-outpaint-$s --tag mode=outpaint --tag scale=$s; done
+  uv run synth-test --run m4-background-one
+  uv run synth-test --run m4-outpaint-1.25
+  ```
+
+- **Contact sheets:** [inpaint, one scene](pools/m4-background-one/contact-sheet.jpg),
+  [inpaint, four scenes](pools/m4-backgrounds/contact-sheet.jpg),
+  [outpaint 1.25](pools/m4-outpaint-1.25/contact-sheet.jpg),
+  [1.5](pools/m4-outpaint-1.5/contact-sheet.jpg),
+  [2.0](pools/m4-outpaint-2.0/contact-sheet.jpg).
+
+  ![The same photos under every edit](evidence/m4-examples.jpg)
+
+  **The cat is unchanged.** I measured the pixel difference to the source photo
+  instead of only looking at it. Inside the cat's outline it is exactly 0 in
+  every inpainted image, and on the background about 77 grey levels on average
+  ([`evidence/m4-cat-unchanged.csv`](evidence/m4-cat-unchanged.csv)). Editing
+  failures, counted on the contact sheets (first 24 attempts of each pool):
+
+  | Failure | How often (of 24) |
+  |---|---|
+  | Coat pattern spreads into the background (leopard-print sofas, spotted blankets) | inpaint one scene 6, four scenes 4 |
+  | A second cat or an extra body | 3 in each inpainted pool |
+  | Photo becomes a picture or sits inside a frame | outpaint 1.25: 8, 1.5: 10, 2.0: 7 |
+  | Safety checker blocks the image | of all 110 per pool: 3, 3, 4, 0, 0 |
+
+  ![Editing failures and good examples](evidence/m4-failures.jpg)
+
+  The frames appear almost only around the cat-show photos with plain studio
+  backdrops (Egyptian_Mau_119, 123, 124, 144, 147, 192). Home photos are
+  extended into believable rooms, windows and gardens. The single-scene pool is
+  very uniform (almost always a beige or grey sofa).
+- **Results on validation** (mean of 5 seeds with the seed range; every seed in
+  [`evidence/m4-validation.csv`](evidence/m4-validation.csv)):
+
+  | Run | Mau recall | Macro-F1 | Bengal recall | Bengal → Mau (of 100) |
+  |---|---|---|---|---|
+  | m1-oversample | 0.67 (0.60–0.75) | 0.894 | 0.83 | 6 |
+  | m1-augment | 0.73 (0.70–0.85) | 0.886 | 0.75 | 12 |
+  | m2-prompts-varied | 0.79 (0.75–0.90) | 0.902 | 0.84 | 4 |
+  | m3-strength-0.7 | 0.80 (0.75–0.85) | 0.906 | 0.82 | 5 |
+  | m3-ip-0.3 | 0.75 (0.65–0.80) | 0.895 | 0.84 | 4 |
+  | m4-background-one | 0.72 (0.65–0.80) | 0.883 | 0.75 | 13 |
+  | m4-backgrounds | 0.72 (0.65–0.75) | 0.879 | 0.72 | 17 |
+  | m4-outpaint-1.25 | 0.65 (0.55–0.75) | 0.885 | 0.81 | 7 |
+  | m4-outpaint-1.5 | 0.64 (0.60–0.75) | 0.881 | 0.81 | 7 |
+  | m4-outpaint-2.0 | 0.62 (0.60–0.70) | 0.877 | 0.79 | 7 |
+
+  ![Meeting 4 pools next to all earlier methods](evidence/m4-validation.png)
+
+- **What I see:** on validation, new backgrounds help less than new cats. Both
+  inpainted pools reach 0.72, the level of augmentation and below the Meeting 2
+  pool and img2img 0.7 (0.79–0.80), and one scene or four makes no difference.
+  New framing helps least: outpainting gives 0.62–0.65, at or below oversampling,
+  and gets slightly worse as the cat gets smaller. Inpainting costs Bengal like
+  augmentation (13–17 Bengals called Egyptian Mau, against 4–5 with generated
+  cats). It shows the same 14 real cats over and over, only in new surroundings,
+  while generated cats add new individuals.
+- **Shortcut check:** if the classifier had learned "sofa → Egyptian Mau" from
+  `m4-background-one`, it would call more cats of *other* breeds Egyptian Mau,
+  especially cats on sofas. It does not. Every validation photo the inpainting
+  runs wrongly call Egyptian Mau is a Bengal (no other breed is ever affected),
+  and none of those Bengals is on a sofa (a cat tree, a floor, a box, stairs, a
+  lawn). What they share is a grey or silver spotted coat, so the classifier
+  confuses the cat, not the background. The single-scene pool makes no more of
+  these mistakes than the four-scene pool (13 vs 17 of 700).
+  ![Bengal photos called Egyptian Mau](evidence/m4-false-positives.jpg)
+- **Best run of each mode (chosen on validation, before testing):**
+  **inpaint: `m4-background-one`.** It ties with the four-scene pool on Egyptian
+  Mau recall (0.72) and is marginally better on every guardrail: macro-F1 0.883
+  vs 0.879, Bengal recall 0.75 vs 0.72, 13 vs 17 Bengals called Egyptian Mau. The
+  shortcut check found no sign that its uniform sofa backgrounds were learned.
+  **outpaint: `m4-outpaint-1.25`**, the best of the three scales on Egyptian Mau
+  recall (0.65 vs 0.64 and 0.62) and macro-F1 (0.885).
+- **Test results** (30 photos per breed, one Egyptian Mau photo = 0.033; every
+  seed in [`evidence/m4-test.csv`](evidence/m4-test.csv)):
+
+  | Run | Mau recall (seeds) | Mean | Macro-F1 | Bengal recall | Bengal → Mau (of 150) |
+  |---|---|---|---|---|---|
+  | m1-real | 0.433 0.533 0.500 0.433 0.633 | 0.507 | 0.857 | 0.93 | 0 |
+  | m1-oversample | 0.700 0.667 0.733 0.700 0.700 | 0.700 | 0.880 | 0.90 | 1 |
+  | m1-augment | 0.733 0.700 0.733 0.733 0.733 | 0.727 | 0.884 | 0.86 | 7 |
+  | m2-prompts-varied | 0.733 0.733 0.733 0.700 0.733 | 0.727 | 0.887 | 0.92 | 0 |
+  | m3-strength-0.7 | 0.767 0.700 0.767 0.700 0.767 | 0.740 | 0.885 | 0.89 | 3 |
+  | m3-ip-0.3 | 0.767 0.767 0.733 0.700 0.767 | 0.747 | 0.889 | 0.91 | 0 |
+  | **m4-background-one** | 0.767 0.733 0.733 0.733 0.767 | **0.747** | 0.889 | 0.88 | 7 |
+  | **m4-outpaint-1.25** | 0.700 0.600 0.633 0.700 0.700 | **0.667** | 0.875 | 0.90 | 2 |
+
+  ![Test: chosen runs of Meetings 1–4](evidence/m4-test.png)
+
+  Inpainting does better on test than on validation. `m4-background-one`
+  reaches 0.747, level with the best earlier run (`m3-ip-0.3`) and less than one
+  photo above augmentation and the Meeting 2 pool. On validation it was 0.07–0.08
+  below the Meeting 2 pool and img2img 0.7. The validation advantage of new cats
+  over new backgrounds therefore does not hold on the test photos, and none of
+  these methods is clearly better than augmentation. Outpainting is the weakest
+  synthetic method on both splits (0.667 on test, about one photo below
+  oversampling, with the lowest macro-F1). Inpainting calls 7 Bengals Egyptian
+  Mau, like augmentation. **Answer to the question:** new framing does not help
+  beyond oversampling. Between new backgrounds and new cats, validation favours
+  new cats and test shows no difference. With 20 and 30 Egyptian Mau photos per
+  split, a difference of one or two photos cannot be resolved.
 
 ## Final comparison
 

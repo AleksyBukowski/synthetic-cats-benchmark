@@ -1,0 +1,161 @@
+image,breed,predicted,p_egyptian_mau
+Abyssinian_10,Abyssinian,Abyssinian,0.05788
+Abyssinian_101,Abyssinian,Abyssinian,0.00736
+Abyssinian_102,Abyssinian,Abyssinian,0.00297
+Abyssinian_113,Abyssinian,Abyssinian,0.01474
+Abyssinian_115,Abyssinian,Abyssinian,0.00531
+Abyssinian_124,Abyssinian,Abyssinian,0.00054
+Abyssinian_125,Abyssinian,Abyssinian,0.00116
+Abyssinian_131,Abyssinian,Abyssinian,0.00018
+Abyssinian_133,Abyssinian,Abyssinian,0.01141
+Abyssinian_137,Abyssinian,Abyssinian,0.0006
+Abyssinian_144,Abyssinian,Abyssinian,0.00113
+Abyssinian_153,Abyssinian,Abyssinian,0.00016
+Abyssinian_157,Abyssinian,Abyssinian,0.00108
+Abyssinian_159,Abyssinian,Abyssinian,0.01864
+Abyssinian_160,Abyssinian,Abyssinian,0.00618
+Abyssinian_161,Abyssinian,Abyssinian,0.00185
+Abyssinian_170,Abyssinian,Abyssinian,0.01046
+Abyssinian_174,Abyssinian,Abyssinian,0.0023
+Abyssinian_175,Abyssinian,Abyssinian,0.0025
+Abyssinian_183,Abyssinian,Abyssinian,0.00078
+Bengal_100,Bengal,Bengal,0.00346
+Bengal_12,Bengal,Bengal,0.00664
+Bengal_126,Bengal,Bengal,0.00595
+Bengal_130,Bengal,Bengal,0.01008
+Bengal_131,Bengal,Abyssinian,0.05061
+Bengal_134,Bengal,Abyssinian,0.00452
+Bengal_136,Bengal,Bengal,0.00176
+Bengal_138,Bengal,Bengal,0.00057
+Bengal_14,Bengal,Bengal,0.04271
+Bengal_15,Bengal,Bengal,0.0008
+Bengal_156,Bengal,Bengal,0.14868
+Bengal_158,Bengal,Abyssinian,0.04114
+Bengal_159,Bengal,Bengal,0.2067
+Bengal_161,Bengal,Bengal,0.36135
+Bengal_166,Bengal,Egyptian Mau,0.89437
+Bengal_171,Bengal,Bengal,0.00164
+Bengal_172,Bengal,Bengal,0.0105
+Bengal_173,Bengal,Bengal,0.22057
+Bengal_182,Bengal,Bengal,0.02285
+Bengal_184,Bengal,Bengal,0.40658
+Birman_104,Birman,Birman,0.00152
+Birman_106,Birman,Birman,0.00036
+Birman_108,Birman,Birman,0.00081
+Birman_110,Birman,Birman,0.00431
+Birman_113,Birman,Birman,0.0001
+Birman_119,Birman,Birman,0.00033
+Birman_12,Birman,Birman,0.00014
+Birman_128,Birman,Birman,0.00019
+Birman_134,Birman,Ragdoll,0.00186
+Birman_138,Birman,Birman,0.00074
+Birman_140,Birman,Birman,8e-05
+Birman_15,Birman,Ragdoll,0.00561
+Birman_151,Birman,Birman,0.00051
+Birman_152,Birman,Birman,0.0002
+Birman_158,Birman,Birman,0.00037
+Birman_16,Birman,Birman,0.00032
+Birman_166,Birman,Birman,0.00011
+Birman_17,Birman,Birman,0.00226
+Birman_178,Birman,Birman,0.00026
+Birman_183,Birman,Birman,0.00039
+Bombay_102,Bombay,Bombay,0.00098
+Bombay_103,Bombay,Bombay,0.00516
+Bombay_107,Bombay,Bombay,0.00497
+Bombay_117,Bombay,Bombay,0.00138
+Bombay_12,Bombay,Bombay,0.00236
+Bombay_120,Bombay,Bombay,0.0069
+Bombay_138,Bombay,Bombay,0.00017
+Bombay_140,Bombay,Bombay,0.00112
+Bombay_144,Bombay,Bombay,0.00085
+Bombay_148,Bombay,Bombay,0.01352
+Bombay_151,Bombay,Bombay,0.00134
+Bombay_158,Bombay,Bombay,0.00111
+Bombay_159,Bombay,Bombay,0.00206
+Bombay_162,Bombay,Bombay,0.00198
+Bombay_167,Bombay,Bombay,0.00026
+Bombay_169,Bombay,Bombay,0.00335
+Bombay_179,Bombay,Bombay,0.00064
+Bombay_181,Bombay,Bombay,0.00111
+Bombay_185,Bombay,Bombay,0.00072
+Bombay_186,Bombay,Bombay,0.01209
+Egyptian_Mau_103,Egyptian Mau,Egyptian Mau,0.84072
+Egyptian_Mau_105,Egyptian Mau,Egyptian Mau,0.72143
+Egyptian_Mau_11,Egyptian Mau,Egyptian Mau,0.6819
+Egyptian_Mau_110,Egyptian Mau,Egyptian Mau,0.57327
+Egyptian_Mau_114,Egyptian Mau,Egyptian Mau,0.94665
+Egyptian_Mau_12,Egyptian Mau,Egyptian Mau,0.99325
+Egyptian_Mau_127,Egyptian Mau,Egyptian Mau,0.95766
+Egyptian_Mau_13,Egyptian Mau,Egyptian Mau,0.69655
+Egyptian_Mau_131,Egyptian Mau,Bengal,0.01622
+Egyptian_Mau_142,Egyptian Mau,Egyptian Mau,0.92991
+Egyptian_Mau_146,Egyptian Mau,Egyptian Mau,0.92077
+Egyptian_Mau_148,Egyptian Mau,Bengal,0.23886
+Egyptian_Mau_15,Egyptian Mau,Abyssinian,0.19134
+Egyptian_Mau_150,Egyptian Mau,Egyptian Mau,0.90515
+Egyptian_Mau_152,Egyptian Mau,Egyptian Mau,0.73681
+Egyptian_Mau_155,Egyptian Mau,Abyssinian,0.06016
+Egyptian_Mau_157,Egyptian Mau,Egyptian Mau,0.45922
+Egyptian_Mau_171,Egyptian Mau,Bengal,0.12521
+Egyptian_Mau_175,Egyptian Mau,Egyptian Mau,0.54792
+Egyptian_Mau_197,Egyptian Mau,Egyptian Mau,0.945
+Ragdoll_100,Ragdoll,Ragdoll,0.00376
+Ragdoll_116,Ragdoll,Ragdoll,0.00262
+Ragdoll_118,Ragdoll,Ragdoll,0.00966
+Ragdoll_131,Ragdoll,Ragdoll,0.01279
+Ragdoll_135,Ragdoll,Birman,0.00267
+Ragdoll_138,Ragdoll,Birman,0.0005
+Ragdoll_143,Ragdoll,Ragdoll,0.00511
+Ragdoll_147,Ragdoll,Ragdoll,0.00057
+Ragdoll_150,Ragdoll,Ragdoll,0.00127
+Ragdoll_153,Ragdoll,Ragdoll,0.0002
+Ragdoll_164,Ragdoll,Ragdoll,0.00206
+Ragdoll_168,Ragdoll,Ragdoll,0.00053
+Ragdoll_173,Ragdoll,Ragdoll,0.00047
+Ragdoll_178,Ragdoll,Ragdoll,0.001
+Ragdoll_181,Ragdoll,Ragdoll,0.00155
+Ragdoll_188,Ragdoll,Ragdoll,0.00394
+Ragdoll_192,Ragdoll,Ragdoll,0.00188
+Ragdoll_196,Ragdoll,Ragdoll,0.00287
+Ragdoll_201,Ragdoll,Birman,0.00094
+Ragdoll_202,Ragdoll,Ragdoll,0.00088
+Russian_Blue_10,Russian Blue,Russian Blue,0.00132
+Russian_Blue_100,Russian Blue,Russian Blue,0.00103
+Russian_Blue_108,Russian Blue,Russian Blue,0.00091
+Russian_Blue_123,Russian Blue,Russian Blue,9e-05
+Russian_Blue_131,Russian Blue,Russian Blue,0.0034
+Russian_Blue_132,Russian Blue,Russian Blue,0.0007
+Russian_Blue_142,Russian Blue,Russian Blue,0.00339
+Russian_Blue_150,Russian Blue,Russian Blue,0.00033
+Russian_Blue_154,Russian Blue,Russian Blue,0.00106
+Russian_Blue_155,Russian Blue,Russian Blue,0.00255
+Russian_Blue_158,Russian Blue,Russian Blue,0.00198
+Russian_Blue_159,Russian Blue,Russian Blue,0.00161
+Russian_Blue_164,Russian Blue,Russian Blue,0.00213
+Russian_Blue_169,Russian Blue,Russian Blue,0.00048
+Russian_Blue_174,Russian Blue,Russian Blue,0.00272
+Russian_Blue_179,Russian Blue,Russian Blue,0.00173
+Russian_Blue_191,Russian Blue,Russian Blue,0.0026
+Russian_Blue_193,Russian Blue,Russian Blue,0.00045
+Russian_Blue_198,Russian Blue,Russian Blue,0.00254
+Russian_Blue_199,Russian Blue,Russian Blue,0.00083
+Siamese_100,Siamese,Siamese,0.00011
+Siamese_110,Siamese,Siamese,0.00467
+Siamese_113,Siamese,Siamese,0.00029
+Siamese_115,Siamese,Birman,0.00036
+Siamese_116,Siamese,Siamese,0.00012
+Siamese_122,Siamese,Siamese,0.00848
+Siamese_126,Siamese,Siamese,0.00024
+Siamese_136,Siamese,Siamese,0.00011
+Siamese_139,Siamese,Siamese,0.00057
+Siamese_143,Siamese,Siamese,0.00024
+Siamese_145,Siamese,Ragdoll,0.00458
+Siamese_153,Siamese,Siamese,0.00046
+Siamese_163,Siamese,Siamese,0.00034
+Siamese_164,Siamese,Siamese,0.00017
+Siamese_167,Siamese,Siamese,0.0029
+Siamese_168,Siamese,Siamese,0.00057
+Siamese_170,Siamese,Siamese,0.00296
+Siamese_194,Siamese,Siamese,0.00232
+Siamese_204,Siamese,Siamese,0.0066
+Siamese_208,Siamese,Siamese,0.00057
