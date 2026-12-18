@@ -14,7 +14,7 @@ validation photos and tested once. On the test photos, the best synthetic method
 recall against 0.727 for augmentation and 0.700 for oversampling. The differences are smaller than one test photo, and
 95 % intervals from resampling the test photos all contain zero. Outpainting is worse than both baselines. Synthetic
 data did not lower macro-F1, and the generated cats confused fewer Bengals with Egyptian Mau. It cost a GPU, model
-downloads, a sweep of several pools per method and 12–38 % visibly failed images. **I recommend rejecting synthetic
+downloads, a sweep of several pools per method and 29–44 % visibly failed images. **I recommend rejecting synthetic
 data for this task as it stands and using augmentation**, which achieves the same recall for free.
 
 ## 1. Question and fixed protocol
@@ -125,7 +125,9 @@ not drop.
 5. *Cost?* Oversampling and augmentation cost only training (≈1 min for five seeds). One synthetic pool takes
    83–126 s on an RTX 5080 (≈1 s per image), 3.2–4.4 GB of GPU memory and a 3–6 GB model download. Finding a usable
    setting took 5–8 pools per meeting (≈34 min of generation in total). Safety-blocked attempts were 0–3.6 % per
-   chosen pool, but visibly failed images 12–38 % (counted on 24-image contact sheets).
+   chosen pool, but visibly failed images 29–44 % (counted over all 110 attempts of each chosen pool: text-to-image
+   44 %, outpainting 41 %, img2img, IP-Adapter and inpainting 29–31 %; every failed image is listed in
+   `evidence/final-visible-failures.csv`).
 
 ## 6. Recommendation and limitations
 
@@ -133,12 +135,12 @@ not drop.
 |---|---|
 | Result | Best synthetic runs: +0.013 to +0.020 Egyptian Mau recall over augmentation, +0.040 to +0.047 over oversampling. |
 | Uncertainty | Gain over augmentation: −0.033 to +0.067 seed by seed, about −0.05 to +0.09 when resampling the test photos. The validation lead shrank on test. |
-| Trade-off | Macro-F1 did not drop; fewer Bengals called Egyptian Mau; GPU time, downloads, a sweep per method and 12–38 % failed images. |
+| Trade-off | Macro-F1 did not drop; fewer Bengals called Egyptian Mau; GPU time, downloads, a sweep per method and 29–44 % failed images. |
 | Decision | **Reject for this task as it stands, and use augmentation.** Revisit only with an evaluation that can resolve one- or two-photo differences. |
 
 This is a null result for the main question, not a negative one: synthetic data never hurt, but it never measurably
 helped beyond free augmentation. **Limitations:** 20/30 Egyptian Mau photos per split; five seeds share one test set;
-one classifier and one generator family (Stable Diffusion 1.5); visible-failure shares from 24 images per pool; a
+one classifier and one generator family (Stable Diffusion 1.5); visible failures judged by eye (one definition for all pools); a
 fixed budget of 55 (more synthetic images were not tried, by design).
 
 ## Reproducibility

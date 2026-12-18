@@ -1,0 +1,194 @@
+pool,attempt,sample_id,failure
+m2-prompts-varied,3,m2-prompts-varied-0003,broken anatomy or missing head
+m2-prompts-varied,7,m2-prompts-varied-0007,striped coat instead of spots
+m2-prompts-varied,11,m2-prompts-varied-0011,broken anatomy or missing head
+m2-prompts-varied,12,m2-prompts-varied-0012,broken anatomy or missing head
+m2-prompts-varied,14,m2-prompts-varied-0014,striped coat instead of spots
+m2-prompts-varied,19,m2-prompts-varied-0019,Bengal-like golden or bronze coat
+m2-prompts-varied,21,m2-prompts-varied-0021,large leopard or dalmatian blotches
+m2-prompts-varied,23,m2-prompts-varied-0023,Bengal-like golden or bronze coat
+m2-prompts-varied,24,m2-prompts-varied-0024,broken anatomy or missing head
+m2-prompts-varied,26,m2-prompts-varied-0026,striped coat instead of spots
+m2-prompts-varied,27,m2-prompts-varied-0027,broken anatomy or missing head
+m2-prompts-varied,31,m2-prompts-varied-0031,Bengal-like golden or bronze coat
+m2-prompts-varied,32,m2-prompts-varied-0032,broken anatomy or missing head
+m2-prompts-varied,35,m2-prompts-varied-0035,Bengal-like golden or bronze coat
+m2-prompts-varied,36,m2-prompts-varied-0036,broken anatomy or missing head
+m2-prompts-varied,39,m2-prompts-varied-0039,striped coat instead of spots
+m2-prompts-varied,40,m2-prompts-varied-0040,broken anatomy or missing head
+m2-prompts-varied,41,m2-prompts-varied-0041,large leopard or dalmatian blotches
+m2-prompts-varied,43,m2-prompts-varied-0043,large leopard or dalmatian blotches
+m2-prompts-varied,44,m2-prompts-varied-0044,striped coat instead of spots
+m2-prompts-varied,45,m2-prompts-varied-0045,striped coat instead of spots
+m2-prompts-varied,48,m2-prompts-varied-0048,striped coat instead of spots
+m2-prompts-varied,53,m2-prompts-varied-0053,striped coat instead of spots
+m2-prompts-varied,56,m2-prompts-varied-0056,large leopard or dalmatian blotches
+m2-prompts-varied,57,m2-prompts-varied-0057,Bengal-like golden or bronze coat
+m2-prompts-varied,59,m2-prompts-varied-0059,broken anatomy or missing head
+m2-prompts-varied,61,m2-prompts-varied-0061,striped coat instead of spots
+m2-prompts-varied,63,m2-prompts-varied-0063,Bengal-like golden or bronze coat
+m2-prompts-varied,66,m2-prompts-varied-0066,broken anatomy or missing head
+m2-prompts-varied,68,m2-prompts-varied-0068,broken anatomy or missing head
+m2-prompts-varied,69,m2-prompts-varied-0069,striped coat instead of spots
+m2-prompts-varied,71,m2-prompts-varied-0071,Bengal-like golden or bronze coat
+m2-prompts-varied,72,m2-prompts-varied-0072,striped coat instead of spots
+m2-prompts-varied,75,m2-prompts-varied-0075,Bengal-like golden or bronze coat
+m2-prompts-varied,78,m2-prompts-varied-0078,striped coat instead of spots
+m2-prompts-varied,81,m2-prompts-varied-0081,striped coat instead of spots
+m2-prompts-varied,83,m2-prompts-varied-0083,Bengal-like golden or bronze coat
+m2-prompts-varied,84,m2-prompts-varied-0084,broken anatomy or missing head
+m2-prompts-varied,86,m2-prompts-varied-0086,broken anatomy or missing head
+m2-prompts-varied,89,m2-prompts-varied-0089,striped coat instead of spots
+m2-prompts-varied,94,m2-prompts-varied-0094,large leopard or dalmatian blotches
+m2-prompts-varied,96,m2-prompts-varied-0096,striped coat instead of spots
+m2-prompts-varied,100,m2-prompts-varied-0100,striped coat instead of spots
+m2-prompts-varied,101,m2-prompts-varied-0101,broken anatomy or missing head
+m2-prompts-varied,102,m2-prompts-varied-0102,no cat in the image
+m2-prompts-varied,103,m2-prompts-varied-0103,Bengal-like golden or bronze coat
+m2-prompts-varied,104,m2-prompts-varied-0104,striped coat instead of spots
+m2-prompts-varied,107,m2-prompts-varied-0107,broken anatomy or missing head
+m3-strength-0.7,4,m3-strength-0.7-0004,broken anatomy or missing head
+m3-strength-0.7,11,m3-strength-0.7-0011,large leopard or dalmatian blotches
+m3-strength-0.7,12,m3-strength-0.7-0012,broken anatomy or missing head
+m3-strength-0.7,14,m3-strength-0.7-0014,large leopard or dalmatian blotches
+m3-strength-0.7,19,m3-strength-0.7-0019,broken anatomy or missing head
+m3-strength-0.7,21,m3-strength-0.7-0021,large leopard or dalmatian blotches
+m3-strength-0.7,26,m3-strength-0.7-0026,striped coat instead of spots
+m3-strength-0.7,27,m3-strength-0.7-0027,Bengal-like golden or bronze coat
+m3-strength-0.7,29,m3-strength-0.7-0029,broken anatomy or missing head
+m3-strength-0.7,32,m3-strength-0.7-0032,Bengal-like golden or bronze coat
+m3-strength-0.7,33,m3-strength-0.7-0033,broken anatomy or missing head
+m3-strength-0.7,37,m3-strength-0.7-0037,text or watermark
+m3-strength-0.7,42,m3-strength-0.7-0042,Bengal-like golden or bronze coat
+m3-strength-0.7,48,m3-strength-0.7-0048,broken anatomy or missing head
+m3-strength-0.7,49,m3-strength-0.7-0049,broken anatomy or missing head
+m3-strength-0.7,53,m3-strength-0.7-0053,broken anatomy or missing head
+m3-strength-0.7,57,m3-strength-0.7-0057,broken anatomy or missing head
+m3-strength-0.7,59,m3-strength-0.7-0059,broken anatomy or missing head
+m3-strength-0.7,61,m3-strength-0.7-0061,broken anatomy or missing head
+m3-strength-0.7,63,m3-strength-0.7-0063,broken anatomy or missing head
+m3-strength-0.7,72,m3-strength-0.7-0072,broken anatomy or missing head
+m3-strength-0.7,74,m3-strength-0.7-0074,broken anatomy or missing head
+m3-strength-0.7,79,m3-strength-0.7-0079,broken anatomy or missing head
+m3-strength-0.7,82,m3-strength-0.7-0082,broken anatomy or missing head
+m3-strength-0.7,86,m3-strength-0.7-0086,large leopard or dalmatian blotches
+m3-strength-0.7,87,m3-strength-0.7-0087,striped coat instead of spots
+m3-strength-0.7,91,m3-strength-0.7-0091,broken anatomy or missing head
+m3-strength-0.7,92,m3-strength-0.7-0092,text or watermark
+m3-strength-0.7,93,m3-strength-0.7-0093,striped coat instead of spots
+m3-strength-0.7,97,m3-strength-0.7-0097,broken anatomy or missing head
+m3-strength-0.7,102,m3-strength-0.7-0102,large leopard or dalmatian blotches
+m3-strength-0.7,104,m3-strength-0.7-0104,broken anatomy or missing head
+m3-strength-0.7,105,m3-strength-0.7-0105,large leopard or dalmatian blotches
+m3-strength-0.7,109,m3-strength-0.7-0109,broken anatomy or missing head
+m3-ip-0.3,1,m3-ip-0.3-0001,large leopard or dalmatian blotches
+m3-ip-0.3,2,m3-ip-0.3-0002,Bengal-like golden or bronze coat
+m3-ip-0.3,4,m3-ip-0.3-0004,large leopard or dalmatian blotches
+m3-ip-0.3,12,m3-ip-0.3-0012,striped coat instead of spots
+m3-ip-0.3,17,m3-ip-0.3-0017,text or watermark
+m3-ip-0.3,19,m3-ip-0.3-0019,large leopard or dalmatian blotches
+m3-ip-0.3,21,m3-ip-0.3-0021,large leopard or dalmatian blotches
+m3-ip-0.3,27,m3-ip-0.3-0027,broken anatomy or missing head
+m3-ip-0.3,31,m3-ip-0.3-0031,broken anatomy or missing head
+m3-ip-0.3,35,m3-ip-0.3-0035,large leopard or dalmatian blotches
+m3-ip-0.3,39,m3-ip-0.3-0039,large leopard or dalmatian blotches
+m3-ip-0.3,42,m3-ip-0.3-0042,Bengal-like golden or bronze coat
+m3-ip-0.3,43,m3-ip-0.3-0043,large leopard or dalmatian blotches
+m3-ip-0.3,44,m3-ip-0.3-0044,large leopard or dalmatian blotches
+m3-ip-0.3,46,m3-ip-0.3-0046,broken anatomy or missing head
+m3-ip-0.3,54,m3-ip-0.3-0054,broken anatomy or missing head
+m3-ip-0.3,56,m3-ip-0.3-0056,large leopard or dalmatian blotches
+m3-ip-0.3,62,m3-ip-0.3-0062,Bengal-like golden or bronze coat
+m3-ip-0.3,67,m3-ip-0.3-0067,large leopard or dalmatian blotches
+m3-ip-0.3,72,m3-ip-0.3-0072,broken anatomy or missing head
+m3-ip-0.3,77,m3-ip-0.3-0077,Bengal-like golden or bronze coat
+m3-ip-0.3,84,m3-ip-0.3-0084,large leopard or dalmatian blotches
+m3-ip-0.3,87,m3-ip-0.3-0087,striped coat instead of spots
+m3-ip-0.3,88,m3-ip-0.3-0088,large leopard or dalmatian blotches
+m3-ip-0.3,89,m3-ip-0.3-0089,striped coat instead of spots
+m3-ip-0.3,90,m3-ip-0.3-0090,broken anatomy or missing head
+m3-ip-0.3,94,m3-ip-0.3-0094,large leopard or dalmatian blotches
+m3-ip-0.3,98,m3-ip-0.3-0098,large leopard or dalmatian blotches
+m3-ip-0.3,102,m3-ip-0.3-0102,Bengal-like golden or bronze coat
+m3-ip-0.3,105,m3-ip-0.3-0105,striped coat instead of spots
+m3-ip-0.3,106,m3-ip-0.3-0106,large leopard or dalmatian blotches
+m3-ip-0.3,107,m3-ip-0.3-0107,Bengal-like golden or bronze coat
+m4-background-one,1,m4-background-one-0001,coat pattern spread into the background
+m4-background-one,3,m4-background-one-0003,coat pattern spread into the background
+m4-background-one,5,m4-background-one-0005,coat pattern spread into the background
+m4-background-one,7,m4-background-one-0007,second cat or stretched extra body
+m4-background-one,8,m4-background-one-0008,second cat or stretched extra body
+m4-background-one,12,m4-background-one-0012,coat pattern spread into the background
+m4-background-one,15,m4-background-one-0015,coat pattern spread into the background
+m4-background-one,17,m4-background-one-0017,coat pattern spread into the background
+m4-background-one,21,m4-background-one-0021,second cat or stretched extra body
+m4-background-one,22,m4-background-one-0022,second cat or stretched extra body
+m4-background-one,23,m4-background-one-0023,coat pattern spread into the background
+m4-background-one,26,m4-background-one-0026,coat pattern spread into the background
+m4-background-one,28,m4-background-one-0028,coat pattern spread into the background
+m4-background-one,29,m4-background-one-0029,coat pattern spread into the background
+m4-background-one,34,m4-background-one-0034,coat pattern spread into the background
+m4-background-one,35,m4-background-one-0035,second cat or stretched extra body
+m4-background-one,36,m4-background-one-0036,second cat or stretched extra body
+m4-background-one,44,m4-background-one-0044,text or watermark
+m4-background-one,47,m4-background-one-0047,second cat or stretched extra body
+m4-background-one,49,m4-background-one-0049,second cat or stretched extra body
+m4-background-one,50,m4-background-one-0050,second cat or stretched extra body
+m4-background-one,63,m4-background-one-0063,second cat or stretched extra body
+m4-background-one,64,m4-background-one-0064,second cat or stretched extra body
+m4-background-one,68,m4-background-one-0068,coat pattern spread into the background
+m4-background-one,71,m4-background-one-0071,coat pattern spread into the background
+m4-background-one,75,m4-background-one-0075,coat pattern spread into the background
+m4-background-one,77,m4-background-one-0077,second cat or stretched extra body
+m4-background-one,78,m4-background-one-0078,second cat or stretched extra body
+m4-background-one,81,m4-background-one-0081,coat pattern spread into the background
+m4-background-one,91,m4-background-one-0091,second cat or stretched extra body
+m4-background-one,92,m4-background-one-0092,second cat or stretched extra body
+m4-background-one,98,m4-background-one-0098,coat pattern spread into the background
+m4-background-one,105,m4-background-one-0105,second cat or stretched extra body
+m4-background-one,106,m4-background-one-0106,second cat or stretched extra body
+m4-outpaint-1.25,2,m4-outpaint-1.25-0002,photo inside a picture frame
+m4-outpaint-1.25,4,m4-outpaint-1.25-0004,photo inside a picture frame
+m4-outpaint-1.25,5,m4-outpaint-1.25-0005,photo inside a picture frame
+m4-outpaint-1.25,14,m4-outpaint-1.25-0014,photo inside a picture frame
+m4-outpaint-1.25,17,m4-outpaint-1.25-0017,photo inside a picture frame
+m4-outpaint-1.25,19,m4-outpaint-1.25-0019,photo inside a picture frame
+m4-outpaint-1.25,20,m4-outpaint-1.25-0020,photo inside a picture frame
+m4-outpaint-1.25,22,m4-outpaint-1.25-0022,photo inside a picture frame
+m4-outpaint-1.25,26,m4-outpaint-1.25-0026,photo inside a picture frame
+m4-outpaint-1.25,28,m4-outpaint-1.25-0028,photo inside a picture frame
+m4-outpaint-1.25,29,m4-outpaint-1.25-0029,photo inside a picture frame
+m4-outpaint-1.25,32,m4-outpaint-1.25-0032,photo inside a picture frame
+m4-outpaint-1.25,34,m4-outpaint-1.25-0034,photo inside a picture frame
+m4-outpaint-1.25,35,m4-outpaint-1.25-0035,photo inside a picture frame
+m4-outpaint-1.25,41,m4-outpaint-1.25-0041,photo inside a picture frame
+m4-outpaint-1.25,43,m4-outpaint-1.25-0043,photo inside a picture frame
+m4-outpaint-1.25,44,m4-outpaint-1.25-0044,photo inside a picture frame
+m4-outpaint-1.25,47,m4-outpaint-1.25-0047,photo inside a picture frame
+m4-outpaint-1.25,49,m4-outpaint-1.25-0049,photo inside a picture frame
+m4-outpaint-1.25,50,m4-outpaint-1.25-0050,photo inside a picture frame
+m4-outpaint-1.25,53,m4-outpaint-1.25-0053,photo inside a picture frame
+m4-outpaint-1.25,56,m4-outpaint-1.25-0056,photo inside a picture frame
+m4-outpaint-1.25,59,m4-outpaint-1.25-0059,photo inside a picture frame
+m4-outpaint-1.25,62,m4-outpaint-1.25-0062,photo inside a picture frame
+m4-outpaint-1.25,64,m4-outpaint-1.25-0064,photo inside a picture frame
+m4-outpaint-1.25,65,m4-outpaint-1.25-0065,photo inside a picture frame
+m4-outpaint-1.25,67,m4-outpaint-1.25-0067,photo inside a picture frame
+m4-outpaint-1.25,68,m4-outpaint-1.25-0068,photo inside a picture frame
+m4-outpaint-1.25,74,m4-outpaint-1.25-0074,photo inside a picture frame
+m4-outpaint-1.25,77,m4-outpaint-1.25-0077,photo inside a picture frame
+m4-outpaint-1.25,79,m4-outpaint-1.25-0079,photo inside a picture frame
+m4-outpaint-1.25,80,m4-outpaint-1.25-0080,photo inside a picture frame
+m4-outpaint-1.25,82,m4-outpaint-1.25-0082,photo inside a picture frame
+m4-outpaint-1.25,83,m4-outpaint-1.25-0083,photo inside a picture frame
+m4-outpaint-1.25,86,m4-outpaint-1.25-0086,photo inside a picture frame
+m4-outpaint-1.25,89,m4-outpaint-1.25-0089,photo inside a picture frame
+m4-outpaint-1.25,92,m4-outpaint-1.25-0092,photo inside a picture frame
+m4-outpaint-1.25,94,m4-outpaint-1.25-0094,photo inside a picture frame
+m4-outpaint-1.25,95,m4-outpaint-1.25-0095,photo inside a picture frame
+m4-outpaint-1.25,98,m4-outpaint-1.25-0098,text or watermark
+m4-outpaint-1.25,101,m4-outpaint-1.25-0101,text or watermark
+m4-outpaint-1.25,103,m4-outpaint-1.25-0103,photo inside a picture frame
+m4-outpaint-1.25,104,m4-outpaint-1.25-0104,photo inside a picture frame
+m4-outpaint-1.25,107,m4-outpaint-1.25-0107,photo inside a picture frame
+m4-outpaint-1.25,109,m4-outpaint-1.25-0109,photo inside a picture frame

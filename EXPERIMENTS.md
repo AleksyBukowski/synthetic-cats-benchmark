@@ -550,13 +550,23 @@ effect is still a result: say so and say why.
 - **Cost** (RTX 5080, from the manifests; every value in
   [`evidence/final-costs.csv`](evidence/final-costs.csv)):
 
-  | Method | Generation, pool of 110 | Safety-blocked | Visibly failed (my count, contact sheet of 24) |
-  |---|---|---|---|
-  | text-to-image (M2) | 116 s | 0 % | 7/24 (~29 %) |
-  | img2img 0.7 (M3) | 83 s | 0 % | 3/24 (~12 %) |
-  | IP-Adapter 0.3 (M3) | 117 s | 0 % | 3/24 (~12 %) |
-  | inpainting (M4) | 115 s | 2.7 % | 9/24 (~38 %) |
-  | outpainting 1.25 (M4) | 126 s | 3.6 % | 9/24 (~38 %) |
+  | Method | Generation, pool of 110 | Safety-blocked | Visibly failed (all 110 attempts) | Main failures |
+  |---|---|---|---|---|
+  | text-to-image (M2) | 116 s | 0 % | 48 (44 %) | striped coat 17, broken anatomy 15, Bengal-like coat 10 |
+  | img2img 0.7 (M3) | 83 s | 0 % | 34 (31 %) | broken anatomy 20, blotches 6 |
+  | IP-Adapter 0.3 (M3) | 117 s | 0 % | 32 (29 %) | blotches 15, Bengal-like coat 6, broken anatomy 6 |
+  | inpainting (M4) | 115 s | 2.7 % | 34 (31 %) | extra body 17, pattern in the background 16 |
+  | outpainting 1.25 (M4) | 126 s | 3.6 % | 45 (41 %) | picture frame 43 |
+
+  "Visibly failed" is my count over every attempt of each chosen pool (blocked
+  attempts not included), with one definition for all five pools: the image
+  does not show one believable Egyptian Mau photo (striped coat, large leopard
+  or dalmatian blotches, Bengal-like golden coat, broken anatomy or missing
+  head, a second cat or extra body, the coat pattern in the background, a
+  picture frame, text or a watermark, or no cat). Every failed image is listed
+  in [`evidence/final-visible-failures.csv`](evidence/final-visible-failures.csv).
+  These shares replace my earlier estimates from the first 24 images of each
+  pool (12–38 %), which undercounted img2img and IP-Adapter in particular.
 
   Training five seeds takes about a minute for every method. Oversampling and
   augmentation need nothing else. Each synthetic method also needs a 3–6 GB
@@ -584,7 +594,7 @@ effect is still a result: say so and say why.
      backgrounds and new cats the data cannot decide: validation favoured new
      cats (0.79–0.80 vs 0.72), and on test inpainting is level with the best
      new-cat run (0.747).
-  5. *Cost?* About 1.5–2 minutes per pool and 0–4 % blocked attempts, but 12–38 %
+  5. *Cost?* About 1.5–2 minutes per pool and 0–4 % blocked attempts, but 29–44 %
      visibly failed images and a sweep of several pools to find a usable setting,
      against no cost for the classical methods.
 - **Recommendation: reject synthetic data for this task as it stands, and use
@@ -596,8 +606,8 @@ effect is still a result: say so and say why.
   worth revisiting only with an evaluation that can see a difference of one or
   two photos (many more Egyptian Mau test photos). **Limitations:** 20 / 30
   Egyptian Mau photos per split, five seeds on the same test photos, one
-  classifier and one generator family, and failure shares counted on 24 images
-  per pool.
+  classifier and one generator family, and visible failures judged by eye
+  (by me, with one definition for all pools).
 - **Reproducing:** `uv sync --locked`, `uv run synth-data`, then the command
   blocks of Meetings 1–4 above in order. The committed runs, manifests and
   contact sheets let the notebooks of Meetings 1–5 rebuild every table and plot
